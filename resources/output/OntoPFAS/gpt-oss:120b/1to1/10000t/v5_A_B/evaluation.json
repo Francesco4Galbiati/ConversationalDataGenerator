@@ -1,0 +1,142 @@
+{
+ "run": "resources/output/run_20261123_224150",
+ "contract": "OntoPFAS_contract_v5.yaml",
+ "files": {
+  "triples.json": {
+   "turns": 1678,
+   "intents_used": "14/14",
+   "intent_counts": {
+    "RegisterCountry": 17,
+    "RegisterCity": 305,
+    "DefineSamplingLocation": 183,
+    "RegisterPfasSubstance": 61,
+    "DefineEnvironment": 61,
+    "AssignFunctionalGroup": 60,
+    "AddPrecursor": 60,
+    "ReportExposure": 60,
+    "DescribeMobility": 60,
+    "DefineRegulation": 60,
+    "PublishDataset": 7,
+    "RegisterActivity": 286,
+    "RecordMeasurement": 286,
+    "LinkActivityToPfas": 172
+   },
+   "rdf_triples": 9979,
+   "triples_skipped": {
+    "missing object": 18,
+    "missing subject": 3
+   },
+   "quality": {
+    "missing slot": 19,
+    "value not in the allowed options": 2,
+    "value not matching the pattern": 13,
+    "duplicate entity (same class and name)": 109,
+    "identifier inside a literal value": 73
+   },
+   "quality_examples": {
+    "missing slot": [
+     "turn 5 RegisterPfasSubstance.pfas_cas_number",
+     "turn 50 DescribeMobility.mobility_degree",
+     "turn 176 DefineEnvironment.environment_name",
+     "turn 176 DefineEnvironment.surrounding_environment_name",
+     "turn 305 AddPrecursor.precursor_cas_number"
+    ],
+    "value not in the allowed options": [
+     "environment_name='Surface Water'",
+     "surrounding_environment_name='Groundwater'"
+    ],
+    "value not matching the pattern": [
+     "environment_id='EVA101'",
+     "surrounding_environment_id='EVB102'",
+     "pfas_id='ABC001'",
+     "precursor_id='ABC002'",
+     "pfas_cas_number='231-791-2'"
+    ],
+    "duplicate entity (same class and name)": [
+     "ontopfas:Pfas \"pfbs\" x18",
+     "schema:City \"uppsala\" x2",
+     "obo:ENVO_01000408 \"groundwater\" x28",
+     "obo:ENVO_01000408 \"aquifer\" x19",
+     "ontopfas:PfasPrecursor \"n-etfose\" x2"
+    ],
+    "identifier inside a literal value": [
+     "activity_name='EuroChem CITFR003 Facility'",
+     "activity_name='EuroChem CITSE006 Facility'",
+     "activity_source_url='https://www.example.com/CITSE006/report.pdf'",
+     "activity_name='EuroChem CITFR004 Facility'",
+     "activity_name='EuroChem NL Plant CITNL004'"
+    ]
+   },
+   "classes": {
+    "ENVO_01000408": 122,
+    "Observation": 286,
+    "Regulation": 60,
+    "PolymerPfas": 5,
+    "Organization": 286,
+    "City": 304,
+    "SpatialThing": 183,
+    "ExO_0000079": 60,
+    "Pfsa": 26,
+    "Pfas": 61,
+    "ExO_0000022": 60,
+    "PfasPrecursor": 69,
+    "FunctionalGroup": 60,
+    "Person": 60,
+    "Dataset": 7,
+    "Place": 17,
+    "PfasMobility": 60,
+    "Pfca": 19,
+    "Pfoa": 1,
+    "Pfos": 1
+   },
+   "properties": {
+    "sourceType": 286,
+    "sourceUrl": 286,
+    "name": 968,
+    "unit": 286,
+    "stimulatedBy": 60,
+    "exposureStimulusOf": 60,
+    "functionalGroupName": 60,
+    "locationInPlace": 183,
+    "source": 572,
+    "isContainedInPlace": 304,
+    "lat": 469,
+    "site": 286,
+    "long": 469,
+    "sourceText": 286,
+    "isHydrophilic": 61,
+    "numberOfCarbons": 120,
+    "type": 286,
+    "functionalGroup": 60,
+    "hasSimpleResult": 286,
+    "birthDate": 60,
+    "matrix": 286,
+    "isEther": 61,
+    "measuredPfas": 286,
+    "gender": 60,
+    "measuredIn": 286,
+    "SIO_000655": 59,
+    "RO_0001025": 286,
+    "resultTime": 282,
+    "mobilityInEnvironment": 60,
+    "used": 172,
+    "limit": 60,
+    "validInPlace": 60,
+    "sector": 286,
+    "concernLevel": 61,
+    "RO_0003302": 60,
+    "restricts": 60,
+    "RO_0002219": 61,
+    "mobilityDegree": 54,
+    "validInEnvironment": 60,
+    "casId": 117,
+    "mobility": 60,
+    "Property:resource_title": 7
+   },
+   "js_classes_union": 0.5564686769560012,
+   "js_classes_shared": 0.4241841958556275,
+   "js_properties_union": 0.4851610386769421,
+   "js_properties_shared": 0.31442997273986234
+  }
+ }
+}

@@ -45,7 +45,27 @@ finally:
                                f"{usage['output_tokens']} output tokens\n")
     conf.output_file.write(f"Models: querent={conf.querent_llm} witness={conf.witness_llm}\n")
     conf.output_file.write(f"Contract: {conf.args.contract}  Intent selection: {conf.intent_selection}"
-                           + (f" (querent overridden {conf.schedule_overrides} times)" if conf.intent_selection == "schedule" else "") + "\n")
+                           + (f" (querent overridden {conf.schedule_overrides} times)" if conf.intent_selection in ("schedule", "markov") else "")
+                           + (f" beta {conf.markov_beta}, thread focus {conf.thread_focus}" if conf.intent_selection == "markov" else "") + "\n")
+    conf.output_file.write(f"Entity context: {'on' if conf.entity_context else 'off'}  "
+                           f"Ontology context: {conf.ontology_context or 'off'}\n")
+    conf.output_file.write(f"Conversations: {conf.conversation_index + 1} (length {conf.conversation_length or 'whole run'}, "
+                           f"preferential scope {conf.preferential_scope})  Missing names: "
+                           f"{conf.name_retries if conf.retry_missing_names else 'not retried'}\n")
+    if conf.extra_info:
+        import extra_info
+        conf.output_file.write(f"Extra information: {extra_info.summary()}  (witness temperature {conf.witness_temperature})\n")
+    if conf.grounding_on:
+        import grounding
+        conf.output_file.write(f"Grounding (PubChem): check {'on' if conf.ground_substances else 'off'}, "
+                               f"properties {'on' if conf.ground_properties else 'off'}, "
+                               f"candidates {conf.substance_candidates or 'off'}"
+                               + (f" (pool from PubChem: {len(grounding._pool['substances'])} substances, "
+                                  f"{len(grounding._pool['precursors'])} precursors)" if grounding._pool else "")
+                               + f", unique CAS {'on' if conf.unique_cas else 'off'}; {grounding.summary()}\n")
+    if conf.panels or conf.priority_substances or conf.unit_by_matrix:
+        import measurement_practice
+        conf.output_file.write(f"Measurement practice (PDH calibration half): {measurement_practice.summary()}\n")
     conf.output_file.write(f"Unique slots: {sorted(conf.unique_slots) or 'none'}  Precondition sampling: {conf.precondition_sampling}"
                            + (f" (alpha={conf.preferential_alpha}, seed={conf.args.seed}, slots={conf.preferential_slots if conf.preferential_slots is not None else 'all'})" if conf.precondition_sampling == "preferential" else "") + "\n")
     conf.output_file.flush()

@@ -1,0 +1,143 @@
+{
+ "run": "resources/output/run_20261124_014008",
+ "contract": "OntoPFAS_contract_v5.yaml",
+ "files": {
+  "triples.json": {
+   "turns": 1745,
+   "intents_used": "14/14",
+   "intent_counts": {
+    "RegisterCountry": 120,
+    "RegisterCity": 298,
+    "DefineSamplingLocation": 179,
+    "RegisterPfasSubstance": 60,
+    "DefineEnvironment": 60,
+    "AssignFunctionalGroup": 59,
+    "AddPrecursor": 59,
+    "ReportExposure": 59,
+    "DescribeMobility": 59,
+    "DefineRegulation": 59,
+    "PublishDataset": 6,
+    "RegisterActivity": 280,
+    "RecordMeasurement": 280,
+    "LinkActivityToPfas": 167
+   },
+   "rdf_triples": 9960,
+   "triples_skipped": {
+    "missing object": 29,
+    "missing subject": 13
+   },
+   "quality": {
+    "missing slot": 41,
+    "value not in the allowed options": 13,
+    "value not matching the pattern": 23,
+    "duplicate entity (same class and name)": 106,
+    "identifier inside a literal value": 150
+   },
+   "quality_examples": {
+    "missing slot": [
+     "turn 17 DescribeMobility.mobility_degree",
+     "turn 74 DescribeMobility.mobility_degree",
+     "turn 164 DescribeMobility.mobility_degree",
+     "turn 242 RegisterCountry.country_name",
+     "turn 254 DescribeMobility.mobility_degree"
+    ],
+    "value not in the allowed options": [
+     "country_name='Greece'",
+     "country_name='Greece'",
+     "country_name='Greece'",
+     "country_name='Hungary'",
+     "country_name='Greece'"
+    ],
+    "value not matching the pattern": [
+     "country_id='Country002'",
+     "country_id='Country003'",
+     "country_id='CTRGRE001'",
+     "country_id='Country004'",
+     "city_id='CIT001'"
+    ],
+    "duplicate entity (same class and name)": [
+     "schema:Place \"portugal\" x2",
+     "schema:City \"lisbon\" x3",
+     "schema:Place \"spain\" x7",
+     "obo:ENVO_01000408 \"groundwater\" x25",
+     "obo:ENVO_01000408 \"aquifer\" x16"
+    ],
+    "identifier inside a literal value": [
+     "activity_name='EuroChem Plant CITFR001'",
+     "activity_name='AlfaChem Plant CITIT001'",
+     "activity_name='DeltaChem Plant CITDE001'",
+     "activity_name='NovaChem Plant CITNL001'",
+     "activity_name='TotalEnergies Plant CITFR003'"
+    ]
+   },
+   "classes": {
+    "City": 297,
+    "SpatialThing": 179,
+    "FunctionalGroup": 59,
+    "Observation": 280,
+    "Person": 59,
+    "Pfca": 21,
+    "ENVO_01000408": 120,
+    "PfasPrecursor": 65,
+    "PfasMobility": 59,
+    "Pfsa": 29,
+    "Organization": 280,
+    "Place": 119,
+    "Regulation": 59,
+    "ExO_0000079": 59,
+    "Pfas": 59,
+    "ExO_0000022": 59,
+    "PolymerPfas": 3,
+    "Dataset": 6
+   },
+   "properties": {
+    "name": 1040,
+    "isContainedInPlace": 297,
+    "concernLevel": 59,
+    "source": 560,
+    "sourceType": 280,
+    "measuredPfas": 280,
+    "sourceText": 280,
+    "casId": 115,
+    "sourceUrl": 280,
+    "lat": 459,
+    "RO_0001025": 280,
+    "hasSimpleResult": 280,
+    "resultTime": 276,
+    "sector": 280,
+    "unit": 280,
+    "site": 280,
+    "matrix": 280,
+    "measuredIn": 280,
+    "long": 459,
+    "gender": 59,
+    "validInEnvironment": 59,
+    "mobilityDegree": 50,
+    "type": 280,
+    "isHydrophilic": 59,
+    "used": 167,
+    "locationInPlace": 179,
+    "exposureStimulusOf": 59,
+    "validInPlace": 59,
+    "RO_0002219": 60,
+    "mobility": 59,
+    "Property:resource_title": 6,
+    "restricts": 59,
+    "stimulatedBy": 59,
+    "mobilityInEnvironment": 59,
+    "functionalGroupName": 59,
+    "RO_0003302": 59,
+    "birthDate": 59,
+    "numberOfCarbons": 117,
+    "SIO_000655": 59,
+    "limit": 59,
+    "functionalGroup": 59,
+    "isEther": 59
+   },
+   "js_classes_union": 0.5480468255039678,
+   "js_classes_shared": 0.4228931314857584,
+   "js_properties_union": 0.48270489059661764,
+   "js_properties_shared": 0.31303752237321475
+  }
+ }
+}

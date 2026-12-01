@@ -4,8 +4,12 @@ import conf
 from time import time
 from conf import ops, dialogue_client, querent_llm, witness_llm, redis
 from json_repair import repair_json
-from functions import least_used_precondition_ids
+from functions import least_used_precondition_ids, describe_entities
 import intent_schedule
+import grounding
+import ontology_context
+import extra_info
+import measurement_practice
 
 def gen_dialogue_turn(clear = False):
 
@@ -14,7 +18,7 @@ def gen_dialogue_turn(clear = False):
         conf.turn_counter = 0
         conf.history_dict = []
 
-    scheduled = intent_schedule.next_intent() if conf.intent_selection == "schedule" else None
+    scheduled = intent_schedule.next_intent() if conf.intent_selection in ("schedule", "markov") else None
     shown_ops = {scheduled: ops[scheduled]} if scheduled else ops
     offered_ids = least_used_precondition_ids(shown_ops)
     if scheduled:
@@ -171,8 +175,22 @@ def gen_dialogue_turn(clear = False):
             entities_text.append(
                 f"{slot.upper()}: {', '.join(slots)}"
             )
+    referenced = describe_entities(question) if conf.entity_context else []
     remaining = {slot: intent_schedule.remaining_options(slot) for slot in ops[intent]['postconditions']['slots']}
     remaining_text = [f"{slot.upper()}: {', '.join(map(str, opts))}" for slot, opts in remaining.items() if opts]
+    definitions = (ontology_context.lines_for(intent, ops[intent], conf.types, conf.contract.get("prefixes", {}),
+                                              conf.ontology_context) if conf.ontology_context else [])
+    extras_allowed = extra_info.prompt_lines(intent) if conf.extra_info else []
+    visit = measurement_practice.visit_text(intent)      # --panels: the open sampling visit
+    candidates = grounding.candidates_text(intent, question, conf.substance_candidates) if conf.substance_candidates else []
+    if candidates and intent == "AssignFunctionalGroup":
+        candidates_title = "FACTS FROM PUBCHEM ABOUT THE SUBSTANCE IN THE QUESTION (use this functional group):"
+    elif candidates and intent == "AddPrecursor":
+        candidates_title = ("REAL PRECURSORS FROM PUBCHEM, NOT REGISTERED YET (choose exactly ONE that degrades into the "
+                            "substance in the question, and copy its name, CAS number and number of carbon atoms exactly):")
+    else:
+        candidates_title = ("REAL SUBSTANCES FROM PUBCHEM, NOT REGISTERED YET (choose exactly ONE, and copy its name, "
+                            "CAS number, number of carbon atoms, family and ether value exactly):")
     conf.chat_history.append({
         'role': 'system',
         'content': (
@@ -180,6 +198,17 @@ def gen_dialogue_turn(clear = False):
             + "\n".join(entities_text)
             + ("\n\nREMAINING ALLOWED VALUES (use exactly one of these, never a used or unlisted value):\n"
                + "\n".join(remaining_text) if remaining_text else "")
+            + ("\n\nEXISTING ENTITIES NAMED IN THE QUESTION (keep the new data consistent with them, "
+               "e.g. coordinates inside that city):\n" + "\n".join(referenced) if referenced else "")
+            + ("\n\nONTOLOGY DEFINITIONS OF THE TERMS OF THIS INTENT (the values must agree with them):\n"
+               + "\n".join(definitions) if definitions else "")
+            + ("\n\nOPTIONAL EXTRA ATTRIBUTES. People rarely answer only what they are asked: asked \"how are you?\", "
+               "some say \"fine\", others \"fine, because ...\". Answer the same way: when you know something more about "
+               "an entity in this answer, add it with these slots, in your own judgement, as often or as rarely as "
+               "feels natural (true facts only, never contradicting what is known):\n"
+               + "\n".join(extras_allowed) if extras_allowed else "")
+            + ("\n\n" + candidates_title + "\n" + "\n".join(candidates) if candidates else "")
+            + ("\n\n" + visit if visit else "")
         )
     })
     
@@ -204,7 +233,7 @@ def gen_dialogue_turn(clear = False):
 
             ---
 
-            ### SLOT CONTRACT (STRICT) ###
+            ### SLOT CONTRACT {'' if conf.extra_info else '(STRICT)'} ###
             You MUST output ALL slots defined in the intent.
 
             This includes:
@@ -213,7 +242,7 @@ def gen_dialogue_turn(clear = False):
 
             Rules:
             - No missing slots
-            - No extra slots
+            - {'No extra slots, except those listed under OPTIONAL EXTRA ATTRIBUTES' if conf.extra_info else 'No extra slots'}
 
             ---
 
@@ -328,7 +357,7 @@ def gen_dialogue_turn(clear = False):
         model=witness_llm,
         format='json',
         options={
-            'temperature': 0.3,
+            'temperature': conf.witness_temperature,
             'top_p': 0.95,
             'top_k': 70
         }
@@ -339,11 +368,57 @@ def gen_dialogue_turn(clear = False):
             model=witness_llm,
             format='json',
             options={
-                'temperature': 0.3,
+                'temperature': conf.witness_temperature,
                 'top_p': 0.95,
                 'top_k': 70
             }
         )
+    witness_content = dialogue['message']['content']
+    extra = 0                                    # feedback messages added by the checks below, removed after
+    if conf.retry_missing_names:
+        # a new entity without a name (country_name: null) poisons the world: with preferential sampling it can
+        # collect dozens of links. Ask again, at most twice.
+        for attempt in range(3):
+            parsed = repair_json(witness_content, return_objects=True)
+            missing = [s for s in ops[intent]['postconditions']['slots'] if s.endswith(('_name', '_title'))
+                       and (not isinstance(parsed, dict) or str(parsed.get(s)).strip() in ('', 'None', 'null'))]
+            if not missing:
+                if attempt:
+                    conf.name_retries['fixed'] += 1
+                break
+            if attempt == 2:
+                conf.name_retries['still_missing'] += 1
+                break
+            conf.name_retries['asked_again'] += 1
+            conf.chat_history.append({"role": "assistant", "content": witness_content})
+            conf.chat_history.append({"role": "user", "content":
+                f"The slots {', '.join(missing)} are empty. Every new entity needs a real name: answer again with "
+                f"all slots filled."})
+            extra += 2
+            witness_content = ''
+            while witness_content == '':
+                witness_content = dialogue_client.chat(
+                    messages=conf.chat_history, model=witness_llm, format='json',
+                    options={'temperature': conf.witness_temperature, 'top_p': 0.95, 'top_k': 70})['message']['content']
+    if conf.ground_substances:
+        for attempt in range(grounding.MAX_RETRIES + 1):
+            ok, fixed, reason = grounding.check(intent, repair_json(witness_content, return_objects=True))
+            if ok:
+                if attempt:
+                    grounding.stats["accepted_after_retry"] += 1
+                witness_content = json.dumps(fixed)
+                break
+            if attempt == grounding.MAX_RETRIES:
+                grounding.stats["ungrounded"] += 1
+                break
+            conf.chat_history.append({"role": "assistant", "content": witness_content})
+            conf.chat_history.append({"role": "user", "content": reason})
+            extra += 2
+            witness_content = ''
+            while witness_content == '':
+                witness_content = dialogue_client.chat(
+                    messages=conf.chat_history, model=witness_llm, format='json',
+                    options={'temperature': conf.witness_temperature, 'top_p': 0.95, 'top_k': 70})['message']['content']
     end = time()
     conf.witness_times[0] += (end - start)
 
@@ -353,8 +428,11 @@ def gen_dialogue_turn(clear = False):
         conf.chat_history.pop()
     if len(conf.chat_history) != 0:
         conf.chat_history.pop()
+    for _ in range(extra):
+        if len(conf.chat_history) != 0:
+            conf.chat_history.pop()
 
-    output_json = repair_json(dialogue['message']['content'], return_objects=True)
+    output_json = repair_json(witness_content, return_objects=True)
     answer = output_json
 
     turn = {

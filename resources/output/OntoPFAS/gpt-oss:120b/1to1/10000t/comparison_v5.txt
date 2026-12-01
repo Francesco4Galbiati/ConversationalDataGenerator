@@ -1,0 +1,63 @@
+reference: 3 measured substances, 16 measurements, mean 5.3, max 8, environments per substance mean 1.0
+    measurements per location: mean 1.8, max 3 over 9 locations
+    measurements per substance: {3: 1, 5: 1, 8: 1}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/model_choice/output.ttl: 127 measured substances, 128 measurements, mean 1.0, max 2, environments per substance mean 1.0
+    measurements per location: mean 1.0, max 1 over 128 locations
+    vs reference: per substance Wasserstein 4.33, JS 1.00 | per location Wasserstein 0.78, JS 0.68
+    measurements per substance: {1: 126, 2: 1}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/schedule/output.ttl: 150 measured substances, 197 measurements, mean 1.3, max 4, environments per substance mean 1.3
+    measurements per location: mean 1.0, max 1 over 197 locations
+    vs reference: per substance Wasserstein 4.02, JS 1.00 | per location Wasserstein 0.78, JS 0.68
+    measurements per substance: {1: 105, 2: 44, 4: 1}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v2_A_B/output.ttl: 116 measured substances, 171 measurements, mean 1.5, max 3, environments per substance mean 1.5
+    measurements per location: mean 1.0, max 1 over 171 locations
+    vs reference: per substance Wasserstein 3.87, JS 0.99 | per location Wasserstein 0.78, JS 0.68
+    measurements per substance: {1: 62, 2: 53, 3: 1}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v2_A/output.ttl: 116 measured substances, 171 measurements, mean 1.5, max 2, environments per substance mean 1.5
+    measurements per location: mean 1.0, max 1 over 171 locations
+    vs reference: per substance Wasserstein 3.86, JS 1.00 | per location Wasserstein 0.78, JS 0.68
+    measurements per substance: {1: 61, 2: 55}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v2/output.ttl: 114 measured substances, 168 measurements, mean 1.5, max 2, environments per substance mean 1.4
+    measurements per location: mean 1.0, max 1 over 168 locations
+    vs reference: per substance Wasserstein 3.86, JS 1.00 | per location Wasserstein 0.78, JS 0.68
+    measurements per substance: {1: 60, 2: 54}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_A_B_ctx_ground/output.ttl: 61 measured substances, 286 measurements, mean 4.7, max 5, environments per substance mean 2.7
+    measurements per location: mean 1.6, max 3 over 182 locations
+    vs reference: per substance Wasserstein 1.36, JS 0.69 | per location Wasserstein 0.21, JS 0.22
+    measurements per substance: {3: 1, 4: 17, 5: 43}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_A_B/output.ttl: 61 measured substances, 286 measurements, mean 4.7, max 5, environments per substance mean 2.6
+    measurements per location: mean 1.6, max 4 over 182 locations
+    vs reference: per substance Wasserstein 1.36, JS 0.69 | per location Wasserstein 0.22, JS 0.25
+    measurements per substance: {3: 1, 4: 17, 5: 43}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_all_pool/output.ttl: 61 measured substances, 285 measurements, mean 4.7, max 5, environments per substance mean 2.6
+    measurements per location: mean 1.6, max 3 over 182 locations
+    vs reference: per substance Wasserstein 1.34, JS 0.70 | per location Wasserstein 0.21, JS 0.22
+    measurements per substance: {3: 1, 4: 18, 5: 42}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_all/output.ttl: 61 measured substances, 283 measurements, mean 4.6, max 5, environments per substance mean 2.6
+    measurements per location: mean 1.6, max 3 over 182 locations
+    vs reference: per substance Wasserstein 1.33, JS 0.70 | per location Wasserstein 0.22, JS 0.20
+    measurements per substance: {3: 1, 4: 20, 5: 40}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_cand/output.ttl: 61 measured substances, 286 measurements, mean 4.7, max 5, environments per substance mean 2.6
+    measurements per location: mean 1.6, max 2 over 182 locations
+    vs reference: per substance Wasserstein 1.36, JS 0.69 | per location Wasserstein 0.21, JS 0.24
+    measurements per substance: {3: 1, 4: 17, 5: 43}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_conv/output.ttl: 61 measured substances, 285 measurements, mean 4.7, max 5, environments per substance mean 2.6
+    measurements per location: mean 1.6, max 3 over 182 locations
+    vs reference: per substance Wasserstein 1.34, JS 0.70 | per location Wasserstein 0.21, JS 0.22
+    measurements per substance: {3: 1, 4: 18, 5: 42}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_markov_conv/output.ttl: 60 measured substances, 305 measurements, mean 5.1, max 10, environments per substance mean 3.7
+    measurements per location: mean 1.7, max 5 over 178 locations
+    vs reference: per substance Wasserstein 1.02, JS 0.83 | per location Wasserstein 0.10, JS 0.11
+    measurements per substance: {4: 24, 5: 18, 6: 12, 7: 4, 9: 1, 10: 1}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_markov/output.ttl: 60 measured substances, 305 measurements, mean 5.1, max 10, environments per substance mean 3.7
+    measurements per location: mean 1.7, max 5 over 178 locations
+    vs reference: per substance Wasserstein 1.05, JS 0.78 | per location Wasserstein 0.11, JS 0.15
+    measurements per substance: {4: 19, 5: 28, 6: 7, 7: 4, 9: 1, 10: 1}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5_onto/output.ttl: 61 measured substances, 286 measurements, mean 4.7, max 5, environments per substance mean 2.6
+    measurements per location: mean 1.6, max 2 over 182 locations
+    vs reference: per substance Wasserstein 1.36, JS 0.69 | per location Wasserstein 0.21, JS 0.24
+    measurements per substance: {3: 1, 4: 17, 5: 43}
+resources/output/OntoPFAS/gpt-oss:120b/1to1/10000t/v5/output.ttl: 59 measured substances, 280 measurements, mean 4.7, max 5, environments per substance mean 3.1
+    measurements per location: mean 1.6, max 2 over 179 locations
+    vs reference: per substance Wasserstein 1.45, JS 0.71 | per location Wasserstein 0.21, JS 0.25
+    measurements per substance: {2: 1, 4: 12, 5: 46}

@@ -1,0 +1,148 @@
+{
+ "run": "resources/output/run_20261125_175136",
+ "contract": "OntoPFAS_contract_v5.yaml",
+ "files": {
+  "triples.json": {
+   "turns": 1678,
+   "intents_used": "14/14",
+   "intent_counts": {
+    "RegisterCountry": 17,
+    "RegisterCity": 305,
+    "DefineSamplingLocation": 183,
+    "RegisterPfasSubstance": 61,
+    "DefineEnvironment": 61,
+    "AssignFunctionalGroup": 60,
+    "AddPrecursor": 60,
+    "ReportExposure": 60,
+    "DescribeMobility": 60,
+    "DefineRegulation": 60,
+    "PublishDataset": 7,
+    "RegisterActivity": 286,
+    "RecordMeasurement": 286,
+    "LinkActivityToPfas": 172
+   },
+   "rdf_triples": 9987,
+   "triples_skipped": {
+    "missing subject": 3,
+    "missing object": 10
+   },
+   "quality": {
+    "missing slot": 12,
+    "value not in the allowed options": 4,
+    "coordinates outside Europe": 3,
+    "value not matching the pattern": 7,
+    "duplicate entity (same class and name)": 124,
+    "identifier inside a literal value": 3
+   },
+   "quality_examples": {
+    "missing slot": [
+     "turn 11 AssignFunctionalGroup.pfas_id",
+     "turn 244 AssignFunctionalGroup.pfas_id",
+     "turn 391 DescribeMobility.mobility_degree",
+     "turn 475 DescribeMobility.mobility_degree",
+     "turn 510 RegisterPfasSubstance.pfas_number_of_carbons"
+    ],
+    "value not in the allowed options": [
+     "measurement_unit='ng/L'",
+     "measurement_unit='ng/L'",
+     "measurement_unit='ng/L'",
+     "measurement_unit='ng/L'"
+    ],
+    "coordinates outside Europe": [
+     "turn 246 (32.6669, -16.9241)",
+     "turn 685 (37.7412, -25.6756)",
+     "turn 751 (32.6669, -16.9241)"
+    ],
+    "value not matching the pattern": [
+     "environment_id='ENX001'",
+     "surrounding_environment_id='ENY001'",
+     "environment_id='ECO001'",
+     "surrounding_environment_id='ECO002'",
+     "activity_id='XYZ001'"
+    ],
+    "duplicate entity (same class and name)": [
+     "schema:City \"porto\" x2",
+     "schema:City \"lisbon\" x4",
+     "schema:City \"coimbra\" x2",
+     "obo:ENVO_01000408 \"soil\" x27",
+     "obo:ENVO_01000408 \"river basin\" x23"
+    ],
+    "identifier inside a literal value": [
+     "id_pfas='PFS123'",
+     "id_pfas='PFS131'",
+     "id_pfas='PFS167'"
+    ]
+   },
+   "classes": {
+    "Observation": 286,
+    "Organization": 286,
+    "Person": 60,
+    "ENVO_01000408": 122,
+    "Pfas": 61,
+    "SpatialThing": 183,
+    "City": 305,
+    "Pfsa": 25,
+    "ExO_0000079": 60,
+    "ExO_0000022": 60,
+    "PfasPrecursor": 73,
+    "Regulation": 60,
+    "PfasMobility": 60,
+    "Pfca": 14,
+    "FunctionalGroup": 60,
+    "Place": 17,
+    "Dataset": 7,
+    "PolymerPfas": 7,
+    "Pfos": 1,
+    "Pfoa": 1
+   },
+   "properties": {
+    "resultTime": 284,
+    "source": 572,
+    "matrix": 286,
+    "RO_0001025": 286,
+    "gender": 60,
+    "long": 469,
+    "isEther": 61,
+    "name": 971,
+    "measuredIn": 286,
+    "lat": 469,
+    "hasSimpleResult": 286,
+    "stimulatedBy": 60,
+    "numberOfCarbons": 120,
+    "restricts": 60,
+    "site": 286,
+    "locationInPlace": 182,
+    "functionalGroup": 57,
+    "sourceText": 286,
+    "used": 172,
+    "sourceUrl": 286,
+    "casId": 121,
+    "sourceType": 286,
+    "validInEnvironment": 60,
+    "birthDate": 60,
+    "isContainedInPlace": 305,
+    "measuredPfas": 286,
+    "SIO_000655": 60,
+    "RO_0003302": 60,
+    "unit": 285,
+    "mobilityDegree": 55,
+    "sector": 286,
+    "type": 286,
+    "mobility": 60,
+    "mobilityInEnvironment": 60,
+    "isHydrophilic": 61,
+    "limit": 60,
+    "validInPlace": 60,
+    "exposureStimulusOf": 60,
+    "RO_0002219": 61,
+    "concernLevel": 61,
+    "Property:resource_title": 7,
+    "functionalGroupName": 60
+   },
+   "js_classes_union": 0.5562062792785814,
+   "js_classes_shared": 0.42389911244791045,
+   "js_properties_union": 0.48515717229429556,
+   "js_properties_shared": 0.31451004539377003
+  }
+ }
+}

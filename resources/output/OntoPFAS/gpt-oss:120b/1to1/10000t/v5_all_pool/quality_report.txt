@@ -1,0 +1,21 @@
+=== resources/output/run_20261130_230420  (OntoPFAS_contract_v5.yaml)
+  paper counters: {'dictionary_hallucination': 14, 'missing_slot': 16, 'false_precondition': 3}
+  Total time: 10212.223854064941
+  Status: completed
+  Server retries: 0 (waiting 0s, included in the times above)
+
+  --- triples.json: 1678 turns, 14/14 intents, 9975 RDF triples, skipped {'missing object': 19, 'missing subject': 6}
+    identifier inside a literal value           210   e.g. activity_source_text='Dataset DST042 report'; activity_source_url='http://example.org/datasets/DST042'
+    duplicate entity (same class and name)       96   e.g. schema:City "lisbon" x4; obo:ENVO_01000408 "groundwater" x25
+    missing slot                                 24   e.g. turn 264 RecordMeasurement.measurement_unit; turn 264 RecordMeasurement.measurement_year
+    value not matching the pattern               12   e.g. environment_id='ECO101'; surrounding_environment_id='ECO102'
+    value not in the allowed options              6   e.g. measurement_unit='ng/L'; measurement_unit='ng/L'
+    coordinates outside Europe                    2   e.g. turn 723 (37.7412, -25.6756); turn 1139 (32.666667, -16.966667)
+    JS classes    union 0.556 | shared (8) 0.424
+       only generated: CHEBI_172406, ExO_0000022, ExO_0000079, FunctionalGroup, Person, PfasMobility, PfasPrecursor, Pfca, Pfoa, Pfos ...
+       only reference: 
+    JS properties union 0.485 | shared (18) 0.313
+       only generated: RO_0002219, RO_0003302, SIO_000655, birthDate, casId, concernLevel, exposureStimulusOf, functionalGroup, functionalGroupName, gender ...
+       only reference: mapsLink
+
+  saved resources/output/run_20261130_230420/evaluation.json

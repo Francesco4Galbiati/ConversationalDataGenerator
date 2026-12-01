@@ -1,6 +1,7 @@
 """Convert an OntoPFAS CDG run (triples.json, one "Intent: {json}" per line) into RDF Turtle.
 
-Each answer is mapped through the postcondition triples of its intent in the contract.
+Each answer is mapped through the postcondition triples of its intent in the contract. A "+Intent: {...}" line
+(extra information, --extra_info) is mapped through that intent's templates whose slots it has.
 Slots ending in _id become IRIs under SYN (one IRI per class prefix + id), the other
 slots become typed literals. A slot whose triple predicate is `type` and whose value is a
 CURIE (pfas_family) becomes an rdf:type to that class.
@@ -18,7 +19,7 @@ import yaml
 from rdflib import Graph, Literal, Namespace, RDF, URIRef, XSD
 
 SYN = Namespace("https://w3id.org/OntoPFAS/synthetic/")
-LINE = re.compile(r"^\s*(\w+)\s*:\s*(\{.*\})\s*$")
+LINE = re.compile(r"^\s*\+?(\w+)\s*:\s*(\{.*\})\s*$")   # "+Intent:" = extra information (--extra_info)
 
 
 def entity(slot, value):
@@ -63,7 +64,7 @@ def parse(source, contract_path):
     graph.bind("syn", SYN)
     skipped = []
     for number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
+        if not line.strip() or line.startswith("#"):      # "# conversation N" separators
             continue
         match = LINE.match(line)
         if not match or match.group(1) not in intents:

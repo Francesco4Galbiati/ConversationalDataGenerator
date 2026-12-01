@@ -1,0 +1,19 @@
+=== resources/output/run_20261125_030709  (OntoPFAS_contract_v5.yaml)
+  paper counters: {'dictionary_hallucination': 16, 'missing_slot': 16, 'false_precondition': 0}
+  Total time: 11082.513574123383
+  Status: completed
+  Server retries: 0 (waiting 0s, included in the times above)
+
+  --- triples.json: 1658 turns, 14/14 intents, 9976 RDF triples, skipped {'missing object': 13, 'missing subject': 17}
+    identifier inside a literal value           233   e.g. activity_source_text='PFAS contamination levels report 2024 (DST123)'; activity_source_url='http://example.org
+    duplicate entity (same class and name)       88   e.g. ontopfas:Pfas "hfpo-da" x2; obo:ENVO_01000408 "soil" x28
+    missing slot                                 25   e.g. turn 214 DescribeMobility.mobility_degree; turn 231 RecordMeasurement.measurement_year
+    value not matching the pattern               10   e.g. precursor_cas_number='136-...-...'; environment_id='CMP001'
+    JS classes    union 0.586 | shared (8) 0.453
+       only generated: CHEBI_172406, ExO_0000022, ExO_0000079, FunctionalGroup, Person, PfasMobility, PfasPrecursor, Pfca, Pfoa, Pfos ...
+       only reference: 
+    JS properties union 0.504 | shared (18) 0.335
+       only generated: RO_0002219, RO_0003302, SIO_000655, birthDate, casId, concernLevel, exposureStimulusOf, functionalGroup, functionalGroupName, gender ...
+       only reference: mapsLink
+
+  saved resources/output/run_20261125_030709/evaluation.json

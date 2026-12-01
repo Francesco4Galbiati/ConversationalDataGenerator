@@ -1,0 +1,20 @@
+=== resources/output/run_20261123_224150  (OntoPFAS_contract_v5.yaml)
+  paper counters: {'dictionary_hallucination': 2, 'missing_slot': 22, 'false_precondition': 5}
+  Total time: 10662.173465967178
+  Status: completed
+  Server retries: 0 (waiting 0s, included in the times above)
+
+  --- triples.json: 1678 turns, 14/14 intents, 9979 RDF triples, skipped {'missing object': 18, 'missing subject': 3}
+    duplicate entity (same class and name)      109   e.g. ontopfas:Pfas "pfbs" x18; schema:City "uppsala" x2
+    identifier inside a literal value            73   e.g. activity_name='EuroChem CITFR003 Facility'; activity_name='EuroChem CITSE006 Facility'
+    missing slot                                 19   e.g. turn 5 RegisterPfasSubstance.pfas_cas_number; turn 50 DescribeMobility.mobility_degree
+    value not matching the pattern               13   e.g. environment_id='EVA101'; surrounding_environment_id='EVB102'
+    value not in the allowed options              2   e.g. environment_name='Surface Water'; surrounding_environment_name='Groundwater'
+    JS classes    union 0.556 | shared (8) 0.424
+       only generated: ExO_0000022, ExO_0000079, FunctionalGroup, Person, PfasMobility, PfasPrecursor, Pfca, Pfoa, Pfos, Pfsa ...
+       only reference: 
+    JS properties union 0.485 | shared (18) 0.314
+       only generated: RO_0002219, RO_0003302, SIO_000655, birthDate, casId, concernLevel, exposureStimulusOf, functionalGroup, functionalGroupName, gender ...
+       only reference: mapsLink
+
+  saved resources/output/run_20261123_224150/evaluation.json

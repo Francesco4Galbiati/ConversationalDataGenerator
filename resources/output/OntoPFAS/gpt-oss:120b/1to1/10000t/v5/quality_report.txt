@@ -1,0 +1,20 @@
+=== resources/output/run_20261124_014008  (OntoPFAS_contract_v5.yaml)
+  paper counters: {'dictionary_hallucination': 0, 'missing_slot': 50, 'false_precondition': 3}
+  Total time: 12648.307958126068
+  Status: completed
+  Server retries: 1 (waiting 30s, included in the times above)
+
+  --- triples.json: 1745 turns, 14/14 intents, 9960 RDF triples, skipped {'missing object': 29, 'missing subject': 13}
+    identifier inside a literal value           150   e.g. activity_name='EuroChem Plant CITFR001'; activity_name='AlfaChem Plant CITIT001'
+    duplicate entity (same class and name)      106   e.g. schema:Place "portugal" x2; schema:City "lisbon" x3
+    missing slot                                 41   e.g. turn 17 DescribeMobility.mobility_degree; turn 74 DescribeMobility.mobility_degree
+    value not matching the pattern               23   e.g. country_id='Country002'; country_id='Country003'
+    value not in the allowed options             13   e.g. country_name='Greece'; country_name='Greece'
+    JS classes    union 0.548 | shared (8) 0.423
+       only generated: ExO_0000022, ExO_0000079, FunctionalGroup, Person, PfasMobility, PfasPrecursor, Pfca, Pfsa, PolymerPfas, Regulation
+       only reference: 
+    JS properties union 0.483 | shared (18) 0.313
+       only generated: RO_0002219, RO_0003302, SIO_000655, birthDate, casId, concernLevel, exposureStimulusOf, functionalGroup, functionalGroupName, gender ...
+       only reference: mapsLink
+
+  saved resources/output/run_20261124_014008/evaluation.json

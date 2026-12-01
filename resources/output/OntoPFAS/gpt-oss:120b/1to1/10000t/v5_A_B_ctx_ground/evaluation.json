@@ -1,0 +1,135 @@
+{
+ "run": "resources/output/run_20261123_191433",
+ "contract": "OntoPFAS_contract_v5.yaml",
+ "files": {
+  "triples.json": {
+   "turns": 1678,
+   "intents_used": "14/14",
+   "intent_counts": {
+    "RegisterCountry": 18,
+    "RegisterCity": 305,
+    "DefineSamplingLocation": 183,
+    "RegisterPfasSubstance": 61,
+    "DefineEnvironment": 61,
+    "AssignFunctionalGroup": 60,
+    "AddPrecursor": 60,
+    "ReportExposure": 60,
+    "DescribeMobility": 60,
+    "DefineRegulation": 60,
+    "PublishDataset": 7,
+    "RegisterActivity": 286,
+    "RecordMeasurement": 286,
+    "LinkActivityToPfas": 171
+   },
+   "rdf_triples": 9947,
+   "triples_skipped": {
+    "missing object": 48,
+    "missing subject": 6
+   },
+   "quality": {
+    "missing slot": 53,
+    "value not matching the pattern": 15,
+    "duplicate entity (same class and name)": 110,
+    "identifier inside a literal value": 37
+   },
+   "quality_examples": {
+    "missing slot": [
+     "turn 0 RegisterCountry.country_name",
+     "turn 1 RegisterCity.city_name",
+     "turn 3 RegisterCity.city_name",
+     "turn 6 RegisterCity.city_name",
+     "turn 13 RegisterCity.city_name"
+    ],
+    "value not matching the pattern": [
+     "environment_id='ECO001'",
+     "surrounding_environment_id='ECO002'",
+     "precursor_cas_number='149-246-64-0'",
+     "environment_id='ABC001'",
+     "surrounding_environment_id='DEF001'"
+    ],
+    "duplicate entity (same class and name)": [
+     "ontopfas:Pfas \"pfbs\" x8",
+     "obo:ENVO_01000408 \"soil\" x27",
+     "obo:ENVO_01000408 \"river basin\" x32",
+     "ontopfas:FunctionalGroup \"sulfonic acid\" x28",
+     "obo:ExO_0000079 \"thyroid disease\" x48"
+    ],
+    "identifier inside a literal value": [
+     "activity_name='CITGX001 PFAS Production Facility'",
+     "activity_name='CITGX004 PFAS Production Facility'",
+     "activity_name='CITGX002 PFAS Production Facility'",
+     "activity_name='CITGX010 ChemTech PFAS Facility'",
+     "activity_name='CITGX003 ChemTech PFAS Facility'"
+    ]
+   },
+   "classes": {
+    "Regulation": 59,
+    "SpatialThing": 183,
+    "City": 305,
+    "Organization": 286,
+    "PfasPrecursor": 66,
+    "ExO_0000022": 60,
+    "ENVO_01000408": 122,
+    "Pfas": 61,
+    "Observation": 286,
+    "Pfca": 25,
+    "FunctionalGroup": 60,
+    "Person": 60,
+    "Pfsa": 23,
+    "PfasMobility": 60,
+    "ExO_0000079": 60,
+    "PolymerPfas": 7,
+    "Dataset": 7,
+    "Place": 18
+   },
+   "properties": {
+    "sourceUrl": 286,
+    "hasSimpleResult": 286,
+    "stimulatedBy": 60,
+    "lat": 469,
+    "measuredPfas": 286,
+    "source": 572,
+    "site": 286,
+    "sourceText": 286,
+    "functionalGroupName": 60,
+    "restricts": 59,
+    "resultTime": 278,
+    "matrix": 286,
+    "long": 469,
+    "RO_0001025": 286,
+    "used": 171,
+    "numberOfCarbons": 121,
+    "type": 286,
+    "isContainedInPlace": 305,
+    "unit": 285,
+    "name": 943,
+    "gender": 60,
+    "sourceType": 286,
+    "measuredIn": 286,
+    "mobilityInEnvironment": 60,
+    "sector": 286,
+    "RO_0003302": 60,
+    "concernLevel": 61,
+    "mobility": 60,
+    "casId": 120,
+    "locationInPlace": 183,
+    "isEther": 61,
+    "isHydrophilic": 61,
+    "validInEnvironment": 59,
+    "validInPlace": 59,
+    "mobilityDegree": 50,
+    "SIO_000655": 60,
+    "exposureStimulusOf": 60,
+    "RO_0002219": 61,
+    "birthDate": 60,
+    "functionalGroup": 60,
+    "limit": 59,
+    "Property:resource_title": 7
+   },
+   "js_classes_union": 0.5556341477419129,
+   "js_classes_shared": 0.42342461981506757,
+   "js_properties_union": 0.48541889646563086,
+   "js_properties_shared": 0.31449221110140846
+  }
+ }
+}

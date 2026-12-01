@@ -1,0 +1,19 @@
+=== resources/output/run_20261125_000237  (OntoPFAS_contract_v5.yaml)
+  paper counters: {'dictionary_hallucination': 15, 'missing_slot': 10, 'false_precondition': 0}
+  Total time: 11036.186482906342
+  Status: completed
+  Server retries: 0 (waiting 0s, included in the times above)
+
+  --- triples.json: 1678 turns, 14/14 intents, 9974 RDF triples, skipped {'missing subject': 14, 'missing object': 11}
+    duplicate entity (same class and name)      102   e.g. obo:ENVO_01000408 "surface water" x10; obo:ENVO_01000408 "river basin" x18
+    missing slot                                 22   e.g. turn 68 AssignFunctionalGroup.pfas_id; turn 329 AssignFunctionalGroup.pfas_id
+    identifier inside a literal value            14   e.g. id_pfas='PFS004'; id_pfas='PFS012'
+    value not matching the pattern                2   e.g. environment_id='EVA001'; surrounding_environment_id='EVA002'
+    JS classes    union 0.556 | shared (8) 0.424
+       only generated: CHEBI_172406, ExO_0000022, ExO_0000079, FunctionalGroup, Person, PfasMobility, PfasPrecursor, Pfca, Pfoa, Pfos ...
+       only reference: 
+    JS properties union 0.485 | shared (18) 0.314
+       only generated: RO_0002219, RO_0003302, SIO_000655, birthDate, casId, concernLevel, exposureStimulusOf, functionalGroup, functionalGroupName, gender ...
+       only reference: mapsLink
+
+  saved resources/output/run_20261125_000237/evaluation.json

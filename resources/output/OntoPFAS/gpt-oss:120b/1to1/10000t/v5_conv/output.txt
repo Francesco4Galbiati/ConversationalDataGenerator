@@ -1,0 +1,12 @@
+Number of plan hallucinations: {'dictionary_hallucination': 15, 'missing_slot': 10, 'false_precondition': 0}
+Total time: 11036.186482906342
+Total Querent time: 2731.3991932868958
+Total Witness time: 8256.43554019928
+Status: completed
+Server retries: 0 (waiting 0s, included in the times above)
+Models: querent=gpt-oss:120b witness=gpt-oss:120b
+Contract: OntoPFAS_contract_v5.yaml  Intent selection: schedule (querent overridden 0 times)
+Entity context: on  Ontology context: ./resources/ontologies/ontopfas_ontology.ttl
+Conversations: 34 (length 50, preferential scope conversation)  Missing names: {'asked_again': 2, 'fixed': 2, 'still_missing': 0}
+Grounding (PubChem): check on, properties on, candidates 8; checked 212, cas corrected 31, rejected unknown 45, rejected duplicate 76, rejected self 6, accepted after retry 13, ungrounded 36, lookup failed 0, carbons corrected 16, ether corrected 1, family corrected 0, group corrected 0, candidate turns 93, candidate picked 51
+Unique slots: ['country_name']  Precondition sampling: preferential (alpha=1.0, seed=0, slots={'country_id': 0.75, 'dataset_id': 0.75})

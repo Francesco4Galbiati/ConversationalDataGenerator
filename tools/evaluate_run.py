@@ -36,7 +36,7 @@ def local(u):
 def load_turns(path):
     turns = []
     for line in open(path, encoding='utf-8'):
-        if ':' not in line:
+        if ':' not in line or line.startswith('+'):    # '+Intent:' lines are extra information, not turns
             continue
         intent, js = line.split(':', 1)
         try:

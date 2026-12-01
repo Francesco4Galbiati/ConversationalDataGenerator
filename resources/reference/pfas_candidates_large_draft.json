@@ -1,0 +1,366 @@
+{
+ "_note": "DRAFT, not validated: run tools/validate_candidates.py, which keeps only what PubChem resolves. substances: PFAS on public monitoring lists (EU Drinking Water Directive, US EPA methods 533/537.1/1633, OECD); precursors: precursor -> main PFAS it degrades into (literature, approximate).",
+ "substances": [
+  "TFA",
+  "PFPrA",
+  "PFBA",
+  "PFPeA",
+  "PFHxA",
+  "PFHpA",
+  "PFOA",
+  "PFNA",
+  "PFDA",
+  "PFUnDA",
+  "PFDoDA",
+  "PFTrDA",
+  "PFTeDA",
+  "PFHxDA",
+  "PFODA",
+  "trifluoromethanesulfonic acid",
+  "PFEtS",
+  "PFPrS",
+  "PFBS",
+  "PFPeS",
+  "PFHxS",
+  "PFHpS",
+  "PFOS",
+  "PFNS",
+  "PFDS",
+  "PFUnDS",
+  "perfluorododecanesulfonic acid",
+  "perfluorotridecanesulfonic acid",
+  "PFBPA",
+  "PFHxPA",
+  "PFOPA",
+  "PFDPA",
+  "bis(perfluorohexyl)phosphinic acid",
+  "6:8 PFPiA",
+  "bis(perfluorooctyl)phosphinic acid",
+  "HFPO-DA",
+  "HFPO-TA",
+  "ADONA",
+  "F-53B",
+  "11Cl-PF3OUdS",
+  "PFMOAA",
+  "perfluoro-3-methoxypropanoic acid",
+  "perfluoro-4-methoxybutanoic acid",
+  "PFO2HxA",
+  "PFO3OA",
+  "PFO4DA",
+  "perfluoro-3,5,7,9,11-pentaoxadodecanoic acid",
+  "perfluoro-3,6-dioxaheptanoic acid",
+  "PFEESA",
+  "PFECHS",
+  "Hydro-EVE",
+  "PFESA-BP1",
+  "PFESA-BP2",
+  "PMPA",
+  "PEPA",
+  "4:2 FTS",
+  "6:2 FTS",
+  "8:2 FTS",
+  "10:2 FTS",
+  "3:3 FTCA",
+  "5:3 FTCA",
+  "7:3 FTCA",
+  "6:2 FTCA",
+  "8:2 FTCA",
+  "10:2 FTCA",
+  "6:2 FTUCA",
+  "8:2 FTUCA",
+  "10:2 FTUCA"
+ ],
+ "precursors": {
+  "4:2 FTOH": [
+   "PFBA",
+   "PFPeA",
+   "PFPrA"
+  ],
+  "6:2 FTOH": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "8:2 FTOH": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "10:2 FTOH": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "12:2 FTOH": [
+   "PFDoDA",
+   "PFTrDA",
+   "PFUnDA"
+  ],
+  "1H,1H,2H,2H-perfluorooctyl acrylate": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "1H,1H,2H,2H-perfluorooctyl methacrylate": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "6:2 FTI": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "1H,1H,2H-perfluoro-1-octene": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "6:2 diPAP": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "6:2 fluorotelomer phosphate monoester": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "6:2 FTS": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "6:2 FTCA": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "6:2 FTUCA": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "8:2 FTAC": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "8:2 FTMAC": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "1H,1H,2H,2H-perfluorodecyl iodide": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "1H,1H,2H-perfluoro-1-decene": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "8:2 diPAP": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "8:2 fluorotelomer phosphate monoester": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "8:2 FTS": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "8:2 FTCA": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "8:2 FTUCA": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "1H,1H,2H,2H-perfluorododecyl acrylate": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "10:2 FTMAC": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "10:2 FTI": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "1H,1H,2H-perfluoro-1-dodecene": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "10:2 diPAP": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "10:2 PAP": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "10:2 FTS": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "10:2 FTCA": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "10:2 FTUCA": [
+   "PFDA",
+   "PFUnDA",
+   "PFNA"
+  ],
+  "4:2 FTS": [
+   "PFBA",
+   "PFPeA",
+   "PFPrA"
+  ],
+  "4:2 FTI": [
+   "PFBA",
+   "PFPeA",
+   "PFPrA"
+  ],
+  "6:2/8:2 diPAP": [
+   "PFHxA",
+   "PFOA",
+   "PFPeA",
+   "PFHpA"
+  ],
+  "5:3 FTCA": [
+   "PFPeA",
+   "PFBA"
+  ],
+  "7:3 FTCA": [
+   "PFHpA",
+   "PFHxA"
+  ],
+  "3:3 FTCA": [
+   "PFPrA",
+   "PFBA"
+  ],
+  "6:2 FTAB": [
+   "6:2 FTS",
+   "PFHxA",
+   "PFPeA"
+  ],
+  "6:2 FTSA-PrB": [
+   "6:2 FTS",
+   "PFHxA"
+  ],
+  "PFOSA": [
+   "PFOS"
+  ],
+  "N-MeFOSA": [
+   "PFOS"
+  ],
+  "N-EtFOSA": [
+   "PFOS"
+  ],
+  "N-methylperfluorooctanesulfonamidoethanol": [
+   "PFOS",
+   "PFOA"
+  ],
+  "N-EtFOSE": [
+   "PFOS",
+   "PFOA"
+  ],
+  "FOSAA": [
+   "PFOS"
+  ],
+  "N-MeFOSAA": [
+   "PFOS"
+  ],
+  "N-EtFOSAA": [
+   "PFOS"
+  ],
+  "SAmPAP": [
+   "PFOS",
+   "PFOA"
+  ],
+  "diSAmPAP": [
+   "PFOS",
+   "PFOA"
+  ],
+  "perfluorooctanesulfonyl fluoride": [
+   "PFOS"
+  ],
+  "FBSA": [
+   "PFBS"
+  ],
+  "N-methylperfluorobutanesulfonamide": [
+   "PFBS"
+  ],
+  "N-methylperfluorobutanesulfonamidoethanol": [
+   "PFBS"
+  ],
+  "FBSAA": [
+   "PFBS"
+  ],
+  "N-MeFBSAA": [
+   "PFBS"
+  ],
+  "PBSF": [
+   "PFBS"
+  ],
+  "FHxSA": [
+   "PFHxS"
+  ],
+  "FHxSAA": [
+   "PFHxS"
+  ],
+  "N-methylperfluorohexanesulfonamide": [
+   "PFHxS"
+  ],
+  "perfluorohexanesulfonyl fluoride": [
+   "PFHxS"
+  ],
+  "perfluoro-2-methyl-3-oxahexanoyl fluoride": [
+   "HFPO-DA"
+  ],
+  "hexafluoropropylene oxide": [
+   "HFPO-DA",
+   "HFPO-TA"
+  ],
+  "bis(perfluorohexyl)phosphinic acid": [
+   "PFHxPA"
+  ],
+  "bis(perfluorooctyl)phosphinic acid": [
+   "PFOPA"
+  ],
+  "6:8 PFPiA": [
+   "PFHxPA",
+   "PFOPA"
+  ]
+ }
+}

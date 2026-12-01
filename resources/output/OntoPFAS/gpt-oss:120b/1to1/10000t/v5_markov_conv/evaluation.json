@@ -1,0 +1,138 @@
+{
+ "run": "resources/output/run_20261125_030709",
+ "contract": "OntoPFAS_contract_v5.yaml",
+ "files": {
+  "triples.json": {
+   "turns": 1658,
+   "intents_used": "14/14",
+   "intent_counts": {
+    "RegisterPfasSubstance": 60,
+    "PublishDataset": 7,
+    "RegisterCountry": 17,
+    "RegisterCity": 240,
+    "RegisterActivity": 276,
+    "DefineSamplingLocation": 180,
+    "DefineEnvironment": 61,
+    "RecordMeasurement": 305,
+    "LinkActivityToPfas": 187,
+    "DefineRegulation": 69,
+    "AddPrecursor": 61,
+    "DescribeMobility": 68,
+    "ReportExposure": 66,
+    "AssignFunctionalGroup": 61
+   },
+   "rdf_triples": 9976,
+   "triples_skipped": {
+    "missing object": 13,
+    "missing subject": 17
+   },
+   "quality": {
+    "missing slot": 25,
+    "value not matching the pattern": 10,
+    "duplicate entity (same class and name)": 88,
+    "identifier inside a literal value": 233
+   },
+   "quality_examples": {
+    "missing slot": [
+     "turn 214 DescribeMobility.mobility_degree",
+     "turn 231 RecordMeasurement.measurement_year",
+     "turn 364 DefineRegulation.regulation_id",
+     "turn 364 DefineRegulation.pfas_id",
+     "turn 364 DefineRegulation.country_id"
+    ],
+    "value not matching the pattern": [
+     "precursor_cas_number='136-...-...'",
+     "environment_id='CMP001'",
+     "surrounding_environment_id='CMP002'",
+     "activity_id='PF001'",
+     "activity_id='XYZ001'"
+    ],
+    "duplicate entity (same class and name)": [
+     "ontopfas:Pfas \"hfpo-da\" x2",
+     "obo:ENVO_01000408 \"soil\" x28",
+     "obo:ENVO_01000408 \"river basin\" x16",
+     "schema:City \"gothenburg\" x3",
+     "ontopfas:PfasPrecursor \"perfluoro-2-methyl-3-oxahexanoyl fluoride\" x3"
+    ],
+    "identifier inside a literal value": [
+     "activity_source_text='PFAS contamination levels report 2024 (DST123)'",
+     "activity_source_url='http://example.org/datasets/DST123'",
+     "activity_source_url='http://example.org/datasets/DST123'",
+     "activity_source_url='http://example.org/datasets/DST123'",
+     "activity_source_text='PFAS contamination levels report 2024 (DST123)'"
+    ]
+   },
+   "classes": {
+    "City": 240,
+    "Organization": 276,
+    "ExO_0000022": 65,
+    "Dataset": 7,
+    "FunctionalGroup": 61,
+    "SpatialThing": 180,
+    "PfasPrecursor": 69,
+    "Observation": 305,
+    "ExO_0000079": 65,
+    "Pfas": 60,
+    "ENVO_01000408": 122,
+    "Place": 17,
+    "Person": 65,
+    "PfasMobility": 68,
+    "Pfca": 18,
+    "Pfsa": 18,
+    "Regulation": 68,
+    "CHEBI_172406": 7,
+    "PolymerPfas": 7,
+    "Pfos": 1,
+    "Pfoa": 1
+   },
+   "properties": {
+    "sourceUrl": 276,
+    "used": 184,
+    "long": 456,
+    "hasSimpleResult": 305,
+    "isContainedInPlace": 240,
+    "name": 909,
+    "locationInPlace": 180,
+    "source": 581,
+    "site": 305,
+    "resultTime": 298,
+    "unit": 305,
+    "isEther": 60,
+    "sourceText": 276,
+    "matrix": 305,
+    "sector": 276,
+    "lat": 456,
+    "sourceType": 276,
+    "numberOfCarbons": 121,
+    "casId": 120,
+    "type": 276,
+    "measuredPfas": 305,
+    "RO_0003302": 65,
+    "birthDate": 65,
+    "measuredIn": 305,
+    "restricts": 67,
+    "gender": 65,
+    "RO_0001025": 276,
+    "functionalGroupName": 61,
+    "exposureStimulusOf": 65,
+    "RO_0002219": 61,
+    "isHydrophilic": 60,
+    "mobilityInEnvironment": 68,
+    "validInEnvironment": 67,
+    "limit": 68,
+    "concernLevel": 60,
+    "mobility": 68,
+    "stimulatedBy": 65,
+    "SIO_000655": 61,
+    "functionalGroup": 59,
+    "mobilityDegree": 66,
+    "validInPlace": 67,
+    "Property:resource_title": 7
+   },
+   "js_classes_union": 0.5857017479956461,
+   "js_classes_shared": 0.45285366129759946,
+   "js_properties_union": 0.5038984816195853,
+   "js_properties_shared": 0.33486750990579517
+  }
+ }
+}

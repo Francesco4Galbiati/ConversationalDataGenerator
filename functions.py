@@ -3,8 +3,17 @@ import random
 import re
 import conf
 from conf import ops, hallucinations, redis
+import measurement_practice
 
 _rng = random.Random(getattr(conf, "args", None) and conf.args.seed)
+
+
+def usage_key(mode, intent, slot):
+    """Redis hash counting how many times each id was used for this intent and slot: in the whole run, or in the
+    current conversation with --preferential_scope conversation."""
+    if mode == "one_to_one" and getattr(conf, "preferential_scope", "global") == "conversation":
+        return f"precondition_usage:{mode}:c{conf.conversation_index}:{intent}:{slot}"
+    return f"precondition_usage:{mode}:{intent}:{slot}"
 
 
 def _total_usage(slot, ids, mode):
@@ -12,7 +21,7 @@ def _total_usage(slot, ids, mode):
     totals = [0] * len(ids)
     for intent in ops:
         if slot in ops[intent]["preconditions"]["slots"]:
-            counts = redis.hmget(f"precondition_usage:{mode}:{intent}:{slot}", ids)
+            counts = redis.hmget(usage_key(mode, intent, slot), ids)
             totals = [t + int(c or 0) for t, c in zip(totals, counts)]
     return totals
 
@@ -50,15 +59,30 @@ def least_used_precondition_ids(intents, *, mode="one_to_one"):
             if slot not in eligible:
                 eligible[slot] = sorted(redis.smembers(f"entities:{slot}{suffix}"))
             ids = eligible[slot]
+            if intent == "AddPrecursor" and slot == "pfas_id" and getattr(conf, "substance_candidates", 0):
+                import grounding
+                targets = grounding.precursor_targets()     # only substances with a real precursor left
+                if targets is not None:
+                    ids = [i for i in ids if i in targets]
             if not ids:
                 offered[intent][slot] = []
+                continue
+            practice = measurement_practice.offer(intent, slot, ids) if mode == "one_to_one" else None
+            if practice is not None:
+                if len(practice) == 1 or slot != "pfas_id":
+                    offered[intent][slot] = practice    # the panel's visit, or a priority-weighted substance
+                    continue
+                ids = practice                          # substances not yet in the panel
+            focus = conf.thread_ids.get(slot) if getattr(conf, "intent_selection", "") == "markov" else None
+            if focus in ids and _rng.random() < conf.thread_focus:
+                offered[intent][slot] = [focus]          # follow the thread: the entity of the previous turn
                 continue
             if preferential:
                 rule = _preferential_rule(intent, slot)
                 if rule is not None:
                     alpha, within_intent = rule
                     if within_intent:
-                        uses = [int(c or 0) for c in redis.hmget(f"precondition_usage:{mode}:{intent}:{slot}", ids)]
+                        uses = [int(c or 0) for c in redis.hmget(usage_key(mode, intent, slot), ids)]
                     else:
                         uses = _total_usage(slot, ids, mode)
                     offered[intent][slot] = _rng.choices(ids, weights=[(u + 1) ** alpha for u in uses], k=1)
@@ -112,8 +136,53 @@ def camel_to_snake(name):
 def dict_keys_to_snake(d):
     return {camel_to_snake(k): v for k, v in d.items()}
 
+DESCRIPTIVE = ("_name", "_title", "_latitude", "_longitude", "_cas_number")
+
+
+def remember_entities(answer, intent, answerer_id=''):
+    """--entity_context: store a short description of every entity the answer creates (its name, title,
+    coordinates, CAS) and the existing entities it is attached to, e.g. a city and its country."""
+    post = ops[intent]["postconditions"]["slots"]
+    parents = {k: v for k, v in answer.items()
+               if k in ops[intent]["preconditions"]["slots"] and k.endswith("_id") and v not in (None, "None")}
+    for slot in post:
+        if not slot.endswith("_id") or answer.get(slot) in (None, "None"):
+            continue
+        prefix = slot[:-3] + "_"
+        fields = {k: str(v)[:80] for k, v in answer.items()
+                  if k.startswith(prefix) and k in post and k.endswith(DESCRIPTIVE) and v not in (None, "None")}
+        info = {"kind": slot[:-3], "fields": fields, "in": parents}
+        redis.hset(f"entity_info{answerer_id}", str(answer[slot]), json.dumps(info))
+
+
+def describe_entities(text, answerer_id=''):
+    """Lines describing the existing entities whose IDs appear in text, one level of parents included."""
+    ids = list(dict.fromkeys(re.findall(r"\b[A-Za-z][A-Za-z0-9_-]*\d\b", text or "")))
+    if not ids:
+        return []
+    found = dict(zip(ids, redis.hmget(f"entity_info{answerer_id}", ids)))
+    def short(entity, raw):
+        info = json.loads(raw)
+        f = ", ".join(f"{k.split('_', 1)[-1] if k.startswith(info['kind'] + '_') else k}={v}" for k, v in info["fields"].items())
+        return info, f"{entity} ({info['kind']}{': ' + f if f else ''})"
+    lines = []
+    for entity, raw in found.items():
+        if not raw:
+            continue
+        info, line = short(entity, raw)
+        parent_text = []
+        for pid in info["in"].values():
+            praw = redis.hget(f"entity_info{answerer_id}", str(pid))
+            if praw:
+                parent_text.append(short(pid, praw)[1])
+        lines.append(line + (", in " + "; ".join(parent_text) if parent_text else ""))
+    return lines
+
+
 def update_world_state(answer, intent, answerer_id=''):
     intent_def = ops[intent]
+    if getattr(conf, "entity_context", False):
+        remember_entities(answer, intent, answerer_id)
 
     # 1. Save entities (unchanged)
     for slot in intent_def['postconditions']['slots']:

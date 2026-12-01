@@ -1,0 +1,144 @@
+{
+ "run": "resources/output/run_20261126_012306",
+ "contract": "OntoPFAS_contract_v5.yaml",
+ "files": {
+  "triples.json": {
+   "turns": 1658,
+   "intents_used": "14/14",
+   "intent_counts": {
+    "RegisterPfasSubstance": 60,
+    "PublishDataset": 7,
+    "RegisterCountry": 17,
+    "RegisterCity": 240,
+    "RegisterActivity": 276,
+    "DefineSamplingLocation": 180,
+    "DefineEnvironment": 61,
+    "RecordMeasurement": 305,
+    "LinkActivityToPfas": 187,
+    "DefineRegulation": 69,
+    "AddPrecursor": 61,
+    "DescribeMobility": 68,
+    "ReportExposure": 66,
+    "AssignFunctionalGroup": 61
+   },
+   "rdf_triples": 9978,
+   "triples_skipped": {
+    "missing object": 19,
+    "missing subject": 9
+   },
+   "quality": {
+    "missing slot": 27,
+    "coordinates outside Europe": 3,
+    "value not matching the pattern": 5,
+    "duplicate entity (same class and name)": 112,
+    "identifier inside a literal value": 193
+   },
+   "quality_examples": {
+    "missing slot": [
+     "turn 26 DescribeMobility.mobility_degree",
+     "turn 110 AssignFunctionalGroup.pfas_id",
+     "turn 296 RecordMeasurement.measurement_year",
+     "turn 503 DefineRegulation.regulation_id",
+     "turn 503 DefineRegulation.regulation_limit"
+    ],
+    "coordinates outside Europe": [
+     "turn 381 (32.650123, -9.500123)",
+     "turn 392 (32.6669, -16.9241)",
+     "turn 816 (37.7412, -25.6756)"
+    ],
+    "value not matching the pattern": [
+     "environment_id='ECO001'",
+     "surrounding_environment_id='ECO002'",
+     "surrounding_environment_id='ECO054'",
+     "environment_id='ECO100'",
+     "surrounding_environment_id='ECO101'"
+    ],
+    "duplicate entity (same class and name)": [
+     "obo:ENVO_01000408 \"soil\" x27",
+     "obo:ENVO_01000408 \"river basin\" x28",
+     "obo:ExO_0000079 \"thyroid disease\" x47",
+     "schema:Organization \"lyon pfas production facility\" x2",
+     "ontopfas:FunctionalGroup \"ether carboxylic acid\" x4"
+    ],
+    "identifier inside a literal value": [
+     "activity_source_url='https://environment.pt/datasets/DST042'",
+     "activity_source_url='https://environment.pt/datasets/DST042'",
+     "activity_source_url='https://environment.pt/datasets/DST042'",
+     "activity_source_url='https://environment.pt/datasets/DST042, https://environment.pt/pfas2024/report'",
+     "activity_source_url='https://environment.pt/datasets/DST042'"
+    ]
+   },
+   "classes": {
+    "Person": 66,
+    "Observation": 305,
+    "City": 240,
+    "Organization": 276,
+    "FunctionalGroup": 61,
+    "PfasPrecursor": 67,
+    "Pfas": 60,
+    "ExO_0000022": 66,
+    "PfasMobility": 68,
+    "ENVO_01000408": 122,
+    "PolymerPfas": 5,
+    "SpatialThing": 180,
+    "Regulation": 68,
+    "ExO_0000079": 66,
+    "Pfsa": 20,
+    "CHEBI_172406": 7,
+    "Pfca": 20,
+    "Place": 17,
+    "Pfos": 1,
+    "Dataset": 7,
+    "Pfoa": 1
+   },
+   "properties": {
+    "isContainedInPlace": 240,
+    "hasSimpleResult": 304,
+    "sector": 276,
+    "resultTime": 301,
+    "name": 910,
+    "locationInPlace": 180,
+    "lat": 456,
+    "source": 581,
+    "measuredIn": 305,
+    "sourceType": 276,
+    "site": 305,
+    "sourceUrl": 276,
+    "RO_0001025": 276,
+    "sourceText": 276,
+    "type": 276,
+    "functionalGroup": 58,
+    "long": 456,
+    "mobility": 68,
+    "gender": 66,
+    "restricts": 66,
+    "matrix": 305,
+    "measuredPfas": 305,
+    "birthDate": 66,
+    "casId": 121,
+    "used": 184,
+    "unit": 304,
+    "functionalGroupName": 61,
+    "RO_0002219": 61,
+    "limit": 68,
+    "mobilityInEnvironment": 68,
+    "exposureStimulusOf": 66,
+    "SIO_000655": 61,
+    "validInEnvironment": 66,
+    "isHydrophilic": 60,
+    "stimulatedBy": 66,
+    "numberOfCarbons": 120,
+    "isEther": 60,
+    "concernLevel": 60,
+    "RO_0003302": 66,
+    "mobilityDegree": 62,
+    "validInPlace": 66,
+    "Property:resource_title": 7
+   },
+   "js_classes_union": 0.5862421153695367,
+   "js_classes_shared": 0.45285366129759946,
+   "js_properties_union": 0.5037477932151371,
+   "js_properties_shared": 0.33502900880277203
+  }
+ }
+}

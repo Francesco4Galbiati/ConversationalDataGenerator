@@ -1,0 +1,21 @@
+=== resources/output/run_20261125_175136  (OntoPFAS_contract_v5.yaml)
+  paper counters: {'dictionary_hallucination': 3, 'missing_slot': 10, 'false_precondition': 0}
+  Total time: 14480.365594863892
+  Status: completed
+  Server retries: 0 (waiting 0s, included in the times above)
+
+  --- triples.json: 1678 turns, 14/14 intents, 9987 RDF triples, skipped {'missing subject': 3, 'missing object': 10}
+    duplicate entity (same class and name)      124   e.g. schema:City "porto" x2; schema:City "lisbon" x4
+    missing slot                                 12   e.g. turn 11 AssignFunctionalGroup.pfas_id; turn 244 AssignFunctionalGroup.pfas_id
+    value not matching the pattern                7   e.g. environment_id='ENX001'; surrounding_environment_id='ENY001'
+    value not in the allowed options              4   e.g. measurement_unit='ng/L'; measurement_unit='ng/L'
+    coordinates outside Europe                    3   e.g. turn 246 (32.6669, -16.9241); turn 685 (37.7412, -25.6756)
+    identifier inside a literal value             3   e.g. id_pfas='PFS123'; id_pfas='PFS131'
+    JS classes    union 0.556 | shared (8) 0.424
+       only generated: ExO_0000022, ExO_0000079, FunctionalGroup, Person, PfasMobility, PfasPrecursor, Pfca, Pfoa, Pfos, Pfsa ...
+       only reference: 
+    JS properties union 0.485 | shared (18) 0.315
+       only generated: RO_0002219, RO_0003302, SIO_000655, birthDate, casId, concernLevel, exposureStimulusOf, functionalGroup, functionalGroupName, gender ...
+       only reference: mapsLink
+
+  saved resources/output/run_20261125_175136/evaluation.json

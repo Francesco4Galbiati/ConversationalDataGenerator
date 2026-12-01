@@ -1,0 +1,10 @@
+Number of plan hallucinations: {'dictionary_hallucination': 2, 'missing_slot': 22, 'false_precondition': 5}
+Total time: 10662.173465967178
+Total Querent time: 2685.186402320862
+Total Witness time: 7932.85605430603
+Status: completed
+Server retries: 0 (waiting 0s, included in the times above)
+Models: querent=gpt-oss:120b witness=gpt-oss:120b
+Contract: OntoPFAS_contract_v5.yaml  Intent selection: schedule (querent overridden 0 times)
+Entity context: off
+Unique slots: ['country_name']  Precondition sampling: preferential (alpha=1.0, seed=0, slots={'country_id': 0.75, 'dataset_id': 0.75})

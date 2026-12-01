@@ -1,0 +1,143 @@
+{
+ "run": "resources/output/run_20261124_172039",
+ "contract": "OntoPFAS_contract_v5.yaml",
+ "files": {
+  "triples.json": {
+   "turns": 1678,
+   "intents_used": "14/14",
+   "intent_counts": {
+    "RegisterCountry": 17,
+    "RegisterCity": 305,
+    "DefineSamplingLocation": 183,
+    "RegisterPfasSubstance": 61,
+    "DefineEnvironment": 61,
+    "AssignFunctionalGroup": 60,
+    "AddPrecursor": 60,
+    "ReportExposure": 60,
+    "DescribeMobility": 60,
+    "DefineRegulation": 60,
+    "PublishDataset": 7,
+    "RegisterActivity": 286,
+    "RecordMeasurement": 286,
+    "LinkActivityToPfas": 172
+   },
+   "rdf_triples": 9955,
+   "triples_skipped": {
+    "missing subject": 28,
+    "missing object": 16
+   },
+   "quality": {
+    "missing slot": 41,
+    "coordinates outside Europe": 4,
+    "value not matching the pattern": 3,
+    "duplicate entity (same class and name)": 103,
+    "identifier inside a literal value": 233
+   },
+   "quality_examples": {
+    "missing slot": [
+     "turn 68 AssignFunctionalGroup.pfas_id",
+     "turn 77 RecordMeasurement.measurement_id",
+     "turn 77 RecordMeasurement.measurement_value",
+     "turn 77 RecordMeasurement.measurement_unit",
+     "turn 77 RecordMeasurement.measurement_year"
+    ],
+    "coordinates outside Europe": [
+     "turn 252 (32.6669, -16.9241)",
+     "turn 271 (32.666900, -16.924100)",
+     "turn 723 (64.1835, -51.7216)",
+     "turn 1145 (32.6669, -16.9241)"
+    ],
+    "value not matching the pattern": [
+     "environment_id='ECO052'",
+     "surrounding_environment_id='ECO053'",
+     "pfas_id='XYZ001'"
+    ],
+    "duplicate entity (same class and name)": [
+     "schema:City \"lisbon\" x5",
+     "obo:ENVO_01000408 \"groundwater\" x35",
+     "obo:ENVO_01000408 \"aquifer\" x22",
+     "ontopfas:FunctionalGroup \"ether carboxylic acid\" x4",
+     "obo:ExO_0000079 \"thyroid disease\" x33"
+    ],
+    "identifier inside a literal value": [
+     "id_pfas='PFS004'",
+     "id_pfas='PFS004'",
+     "id_location='LOC010'",
+     "id_environment='ENV005'",
+     "id_dataset='DST042'"
+    ]
+   },
+   "classes": {
+    "ENVO_01000408": 122,
+    "SpatialThing": 183,
+    "City": 305,
+    "PfasMobility": 60,
+    "Person": 60,
+    "Regulation": 59,
+    "Observation": 284,
+    "Organization": 286,
+    "ExO_0000022": 60,
+    "FunctionalGroup": 60,
+    "PfasPrecursor": 68,
+    "Pfas": 61,
+    "Pfca": 21,
+    "Place": 17,
+    "ExO_0000079": 60,
+    "Pfsa": 17,
+    "Dataset": 7,
+    "PolymerPfas": 6,
+    "CHEBI_172406": 7,
+    "Pfoa": 1,
+    "Pfos": 1
+   },
+   "properties": {
+    "SIO_000655": 60,
+    "used": 171,
+    "sourceText": 286,
+    "RO_0001025": 286,
+    "resultTime": 282,
+    "hasSimpleResult": 284,
+    "lat": 469,
+    "long": 469,
+    "source": 569,
+    "numberOfCarbons": 121,
+    "site": 283,
+    "name": 970,
+    "unit": 284,
+    "type": 286,
+    "sourceUrl": 286,
+    "locationInPlace": 183,
+    "sourceType": 286,
+    "sector": 286,
+    "measuredIn": 283,
+    "isContainedInPlace": 305,
+    "casId": 121,
+    "birthDate": 60,
+    "validInPlace": 59,
+    "RO_0003302": 60,
+    "restricts": 59,
+    "isEther": 61,
+    "measuredPfas": 283,
+    "matrix": 283,
+    "validInEnvironment": 59,
+    "gender": 60,
+    "mobilityInEnvironment": 60,
+    "stimulatedBy": 60,
+    "functionalGroupName": 60,
+    "mobility": 60,
+    "limit": 59,
+    "functionalGroup": 56,
+    "isHydrophilic": 61,
+    "exposureStimulusOf": 60,
+    "concernLevel": 61,
+    "RO_0002219": 61,
+    "Property:resource_title": 7,
+    "mobilityDegree": 51
+   },
+   "js_classes_union": 0.5557854991892247,
+   "js_classes_shared": 0.4233264553900512,
+   "js_properties_union": 0.48417255190212866,
+   "js_properties_shared": 0.31299578960280394
+  }
+ }
+}

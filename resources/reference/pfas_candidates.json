@@ -1,0 +1,186 @@
+{
+ "_note": "Pool for --substance_candidates. substances: common PFAS acronyms (EU/US monitoring lists). precursors: precursor -> PFAS it degrades into (literature, main products only). Names PubChem does not resolve are skipped at run time.",
+ "substances": [
+  "PFBA",
+  "PFPeA",
+  "PFHxA",
+  "PFHpA",
+  "PFOA",
+  "PFNA",
+  "PFDA",
+  "PFUnDA",
+  "PFDoDA",
+  "PFTrDA",
+  "PFTeDA",
+  "PFBS",
+  "PFPeS",
+  "PFHxS",
+  "PFHpS",
+  "PFOS",
+  "PFNS",
+  "PFDS",
+  "PFDoDS",
+  "HFPO-DA",
+  "ADONA",
+  "F-53B",
+  "PFECHS",
+  "PFMOAA",
+  "PFMOPrA",
+  "PFMOBA",
+  "PFO2HxA",
+  "NFDHA",
+  "PFEESA",
+  "4:2 FTS",
+  "6:2 FTS",
+  "8:2 FTS",
+  "5:3 FTCA",
+  "7:3 FTCA",
+  "PFHxPA",
+  "PFOPA",
+  "PFPrA"
+ ],
+ "precursors": {
+  "4:2 FTOH": [
+   "PFBA",
+   "PFPeA"
+  ],
+  "6:2 FTOH": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA",
+   "PFHpA"
+  ],
+  "8:2 FTOH": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "10:2 FTOH": [
+   "PFDA",
+   "PFUnDA"
+  ],
+  "6:2 FTAC": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA"
+  ],
+  "8:2 FTAC": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "6:2 FTMAC": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA"
+  ],
+  "8:2 FTMAC": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "6:2 PAP": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA"
+  ],
+  "8:2 PAP": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "6:2 diPAP": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA"
+  ],
+  "8:2 diPAP": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "6:2 FTS": [
+   "PFHxA",
+   "PFPeA",
+   "PFBA"
+  ],
+  "8:2 FTS": [
+   "PFOA",
+   "PFNA",
+   "PFHpA"
+  ],
+  "PFOSA": [
+   "PFOS"
+  ],
+  "N-MeFOSA": [
+   "PFOS"
+  ],
+  "N-EtFOSA": [
+   "PFOS"
+  ],
+  "N-MeFOSE": [
+   "PFOS",
+   "PFOA"
+  ],
+  "N-EtFOSE": [
+   "PFOS",
+   "PFOA"
+  ],
+  "N-MeFOSAA": [
+   "PFOS"
+  ],
+  "N-EtFOSAA": [
+   "PFOS"
+  ],
+  "FOSAA": [
+   "PFOS"
+  ],
+  "FBSA": [
+   "PFBS"
+  ],
+  "N-MeFBSE": [
+   "PFBS"
+  ],
+  "FHxSA": [
+   "PFHxS"
+  ],
+  "6:2 FTUCA": [
+   "PFHxA"
+  ],
+  "8:2 FTUCA": [
+   "PFOA"
+  ],
+  "6:2 FTCA": [
+   "PFHxA"
+  ],
+  "8:2 FTCA": [
+   "PFOA"
+  ],
+  "12:2 FTOH": [
+   "PFDoDA",
+   "PFTrDA"
+  ],
+  "10:2 FTS": [
+   "PFDA",
+   "PFUnDA"
+  ],
+  "10:2 diPAP": [
+   "PFDA",
+   "PFUnDA"
+  ],
+  "10:2 FTAC": [
+   "PFDA",
+   "PFUnDA"
+  ],
+  "10:2 FTUCA": [
+   "PFDA"
+  ],
+  "4:2 FTS": [
+   "PFBA",
+   "PFPeA"
+  ],
+  "perfluoro-2-methyl-3-oxahexanoyl fluoride": [
+   "HFPO-DA"
+  ]
+ }
+}
